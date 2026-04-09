@@ -1,0 +1,338 @@
+    .app4-background {
+    width: 100%;
+    min-height: 100vh;
+    background: linear-gradient(#8d8ffd, #70DFF3, #41caa6);
+    position: relative;
+    overflow: hidden;
+    z-index: 0;
+    }
+
+    .cloud-bg {
+    opacity: 0.2;
+    }
+
+    .category-panel {
+    position: relative;
+    }
+
+    .panel-shape {
+    width: 100%;
+    max-width: 300px;
+    aspect-ratio: 3 / 4;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    position: relative;
+    margin-top: 25px;
+    filter: drop-shadow(4px 4px 5px rgba(0, 0, 0, 0.3));
+    }
+
+    .selected-panel-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 20px;
+    }
+
+    /* 배너와 설명 스타일 */
+    .banner {
+    background-color: rgba(255, 255, 255, 0.8);
+    padding: 8px 20px;
+    border-radius: 20px;
+    display: inline-block;
+    margin-top: -15px;
+    position: relative;
+    z-index: 2;
+    }
+
+    .banner span {
+    font-weight: bold;
+    color: #555;
+    font-size: 1.2rem;
+    }
+
+    .animal-description {
+    background-color: rgba(255, 255, 255, 0.8);
+    border-radius: 10px;
+    width: 200px;
+    height: 100px;
+    margin: 0 auto;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    position: relative;
+    }
+
+    .animal-traits {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 5px;
+    margin-top: 5px;
+    }
+
+    .trait-badge {
+    background-color: #41caa6;
+    color: white;
+    font-size: 12px;
+    padding: 3px 8px;
+    border-radius: 15px;
+    display: inline-block;
+    font-weight: bold;
+    }
+
+    .image-button {
+    border: none;
+    padding: 0;
+    background: transparent;
+    width: 100%;
+    height: 100%;
+    position: relative;
+    z-index: 5;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    }
+
+    .img-fluid {
+    max-width: 100%;
+    max-height: 100%;
+    display: block;
+    }
+
+    .tattoo-img {
+    width: 180px;
+    height: 180px;
+    object-fit: contain;
+    filter: drop-shadow(4px 4px 5px rgba(0, 0, 0, 0.3));
+    transition: transform 0.2s, box-shadow 0.2s ease;
+    border-radius: 8px;
+    margin: 0 auto;
+    }
+
+    .tattoo-img:hover {
+    transform: scale(1.05);
+    }
+
+    /* 선택된 타투 강조 효과 */
+    .tattoo-img.selected {
+        filter: drop-shadow(0 0 10px rgb(138, 51, 179));
+    z-index: 1;
+    }
+
+    /* 프린트용 A5 도안 */
+    .a5-box {
+    aspect-ratio: 1 / 1.41; /* A5 비율 (148mm x 210mm) */
+    width: 100%;
+    max-width: 300px;
+    background: white;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    padding: 15px;
+    margin: auto;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    position: relative;
+    filter: drop-shadow(4px 4px 5px rgba(0, 0, 0, 0.3));
+    overflow: hidden;
+    box-sizing: border-box;
+    }
+
+    .tattoo-grid {
+    display: grid;
+    justify-items: center;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    height: 85%;
+    overflow: hidden;
+    }
+
+    .tattoo-grid > * {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    padding: 2px;
+    }
+
+    .count-1 {
+    grid-template-columns: 1fr;
+    }
+    .count-2 {
+    grid-template-columns: 1fr 1fr;
+    }
+    .count-3, .count-4 {
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 1fr 1fr;
+    }
+
+    .selected-tattoo {
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    max-width: 100%;
+    max-height: 100%;
+    display: block;
+    }
+
+    @media (max-width: 768px) {
+    .a5-box {
+        max-width: 90%;
+    }
+    }
+
+    .btn-icon {
+        max-height: 70px;
+        width: auto;
+        cursor: pointer;
+        transition: transform 0.2s ease;
+    }
+    
+    /* 말풍선 하단 중앙에 위치 */
+    .bubble5-container {
+    /* position: absolute; */
+    z-index: 1;
+    }
+
+    .bubble4-img {
+    width: 100%;
+    max-width: 600px;
+    }
+
+    .bubble4-text {
+    position: absolute;
+    top: 35%;
+    width: 100%;
+    text-align: center;
+    padding: 10px;
+    pointer-events: none;
+    }
+
+    /* 타투 이미지를 위한 정사각형 컨테이너 */
+    .square-tattoo-container {
+    width: 200px;
+    height: 200px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: rgba(255, 255, 255, 0.2);
+    border-radius: 8px;
+    }
+
+    .tattoo-grid-fixed {
+    display: grid;
+    grid-template-columns: repeat(2, 200px);
+    grid-template-rows: repeat(2, 200px);
+    gap: 20px;
+    justify-content: center;
+    margin: 0 auto;
+    max-width: 420px;
+    }
+
+    .image-card-bottom{
+            /* width: '100%';  */
+            
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 8px;
+            background-color: white;
+    }
+
+    /* 인쇄 스타일 */
+    @media print {
+        @page {
+            size: 148mm 210mm; /* 정확한 A5 크기 */
+            margin: 0; /* 모든 여백 제거 */
+        }
+        
+        /* 인쇄 시 필요없는 요소들 숨기기 */
+        body * {
+            visibility: hidden;
+        }
+        
+        /* a5-box와 그 내부 요소만 보이게 함 */
+        .a5-box, .a5-box * {
+            visibility: visible;
+        }
+        
+        /* a5-box 위치 고정 및 크기 설정 */
+        .a5-box {
+            position: absolute !important;
+            left: 0 !important;
+            top: 0 !important;
+            width: 148mm !important; /* A5 너비 */
+            height: 210mm !important; /* A5 높이 */
+            padding: 5mm !important; /* 여백 축소 */
+            margin: 0 !important;
+            box-shadow: none !important;
+            filter: none !important;
+            background: white !important;
+            border: none !important;
+            overflow: visible !important; /* 잘림 방지 */
+            transform: none !important;
+        }
+        
+        /* 타투 그리드 크기 조정 - 더 크게 */
+        .tattoo-grid {
+            display: grid !important;
+            height: 170mm !important; /* 높이 증가 */
+            width: 138mm !important; /* 너비 증가 */
+            margin: 0 !important;
+            padding: 0 !important;
+            gap: 5mm !important;
+            background: white !important;
+        }
+        
+        /* 레터링과 QR 코드 영역 설정 */
+        .image-card-bottom, .a5-box > div:last-child {
+            position: relative !important;
+            width: 138mm !important;
+            height: 25mm !important; /* 높이 증가 */
+            margin-top: 2mm !important;
+            background: white !important;
+            display: flex !important;
+            justify-content: space-between !important;
+            align-items: flex-end !important; /* 하단 정렬 */
+        }
+        
+        /* 레터링 이미지 크기 조정 */
+        .image-card-bottom img:first-of-type,
+        .a5-box > div:last-child img:first-of-type {
+            max-width: 80mm !important;
+            height: auto !important;
+            max-height: 20mm !important;
+            object-fit: contain !important;
+            background: white !important;
+        }
+        
+        /* QR 코드 크기 및 위치 설정 - 잘림 방지 */
+        .image-card-bottom img.qr-code,
+        .a5-box > div:last-child img.qr-code {
+            width: 25mm !important; /* 크기 증가 */
+            height: 25mm !important; /* 크기 증가 */
+            border: 1px solid #000 !important;
+            background: white !important;
+            object-fit: contain !important;
+            margin-right: 2mm !important; /* 우측 여백 추가 */
+            margin-bottom: 2mm !important; /* 하단 여백 추가 */
+        }
+        
+        /* 선택된 타투 이미지 크기 조정 - 더 크게 */
+        .selected-tattoo {
+            max-width: 100% !important; /* 최대 너비 증가 */
+            max-height: 100% !important; /* 최대 높이 증가 */
+            object-fit: contain !important;
+            background: white !important;
+        }
+        
+        /* 그리드 내 이미지 컨테이너 크기 조정 */
+        .tattoo-grid > * {
+            width: 100% !important;
+            height: 100% !important;
+            display: flex !important;
+            align-items: center !important;
+            justify-content: center !important;
+        }
+    }

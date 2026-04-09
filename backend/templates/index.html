@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>타투 생성 시스템</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        .container {
+            background-color: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #333;
+            text-align: center;
+        }
+        .form-group {
+            margin-bottom: 20px;
+        }
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+        input[type="file"] {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+        }
+        select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+        }
+        button {
+            background-color: #4CAF50;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            width: 100%;
+            font-size: 16px;
+        }
+        button:hover {
+            background-color: #45a049;
+        }
+        .result {
+            margin-top: 20px;
+            display: none;
+        }
+        .result img {
+            max-width: 100%;
+            margin: 10px 0;
+            border-radius: 4px;
+        }
+        .loading {
+            text-align: center;
+            display: none;
+        }
+        .error {
+            color: red;
+            margin-top: 10px;
+        }
+        .section-title {
+            margin-top: 20px;
+            border-bottom: 1px solid #ddd;
+            padding-bottom: 5px;
+            color: #333;
+        }
+        .lettering-section {
+            margin-top: 20px;
+            padding: 15px;
+            background-color: #f9f9f9;
+            border-radius: 4px;
+            border-left: 3px solid #4CAF50;
+        }
+        .latin-phrase {
+            font-style: italic;
+            font-size: 20px;
+            margin-bottom: 10px;
+            color: #333;
+        }
+        .latin-info {
+            white-space: pre-line;
+            color: #555;
+        }
+        .share-section {
+            margin-top: 20px;
+            padding: 15px;
+            background-color: #e8f5e9;
+            border-radius: 4px;
+            border-left: 3px solid #1b5e20;
+            text-align: center;
+        }
+        .share-section h3 {
+            margin-top: 0;
+            color: #2e7d32;
+        }
+        .qr-code {
+            max-width: 200px;
+            margin: 10px auto;
+        }
+        .share-link {
+            padding: 10px;
+            background-color: #f1f8e9;
+            border-radius: 4px;
+            word-break: break-all;
+            margin: 10px 0;
+        }
+        .share-info {
+            font-size: 0.9em;
+            color: #558b2f;
+            margin-top: 10px;
+        }
+        .style-description {
+            margin-top: 20px;
+            padding: 15px;
+            background-color: #f9f9f9;
+            border-radius: 4px;
+            border-left: 3px solid #4CAF50;
+        }
+        .style-desc {
+            display: none;
+        }
+        .style-desc.active {
+            display: block;
+        }
+        .style-desc h4 {
+            margin-top: 0;
+            margin-bottom: 10px;
+            color: #333;
+        }
+        .style-desc p {
+            margin: 0;
+            padding: 5px;
+        }
+        .style-desc strong {
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>타투 생성 시스템</h1>
+        <form id="tattooForm">
+            <div class="form-group">
+                <label for="image">사진 업로드:</label>
+                <input type="file" id="image" name="image" accept="image/*" required>
+            </div>
+            <div class="form-group">
+                <label for="gender">성별 선택:</label>
+                <select id="gender" name="gender" required>
+                    <option value="">선택하세요</option>
+                    <option value="male">남성</option>
+                    <option value="female">여성</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="style">타투 스타일 선택:</label>
+                <select id="style" name="style" required>
+                    <option value="simple">심플하게</option>
+                    <option value="cute">귀엽게</option>
+                    <option value="pretty">예쁘게</option>
+                    <option value="chic">시크하게</option>
+                </select>
+            </div>
+            <div class="style-description" id="styleDescription">
+                <h4>스타일 설명</h4>
+                <div id="simpleDesc" class="style-desc active">
+                    <p><strong>심플하게</strong>: 미니멀한 라인아트로 표현된 깔끔하고 세련된 디자인입니다. 불필요한 장식 없이 동물의 본질적인 특징만을 담은 심플한 타투입니다.</p>
+                </div>
+                <div id="cuteDesc" class="style-desc">
+                    <p><strong>귀엽게</strong>: 카툰 스타일의 사랑스럽고 친근한 이미지입니다. 동물의 귀여운 특징을 강조하며 경쾌하고 즐거운 느낌을 줍니다.</p>
+                </div>
+                <div id="prettyDesc" class="style-desc">
+                    <p><strong>예쁘게</strong>: 우아하고 아름다운 디자인으로 섬세한 라인과 자연적인 요소가 조화를 이룹니다. 여성스럽고 세련된 느낌의 타투입니다.</p>
+                </div>
+                <div id="chicDesc" class="style-desc">
+                    <p><strong>시크하게</strong>: 현대적이고 도시적인 감각의 기하학적 디자인입니다. 미니멀리즘과 세련된 라인을 특징으로 한 모던한 타투입니다.</p>
+                </div>
+            </div>
+            <button type="submit">타투 생성하기</button>
+        </form>
+        
+        <div class="loading" id="loading">
+            <p>타투를 생성하는 중입니다...</p>
+        </div>
+        
+        <div class="result" id="result">
+            <h2>결과</h2>
+            <p>동물 타입: <span id="animalType"></span></p>
+            <p>신뢰도: <span id="confidence"></span></p>
+            
+            <h3 class="section-title">동물 타투 도안</h3>
+            <div id="tattooImages"></div>
+            
+            <div id="letteringSection" class="lettering-section" style="display: none;">
+                <h3 class="section-title">라틴어 레터링 타투</h3>
+                <p class="latin-phrase" id="latinPhrase"></p>
+                <div id="letteringImage"></div>
+                <p class="latin-info" id="latinInfo"></p>
+            </div>
+            
+            <h3 class="section-title">최종 결과</h3>
+            <div id="displayImage"></div>
+            
+            <div id="shareSection" class="share-section" style="display: none;">
+                <h3>타투 공유하기</h3>
+                <p>아래 QR 코드를 스캔하거나 링크를 공유하여 타투 결과를 확인할 수 있습니다.</p>
+                <div id="qrCode" class="qr-code"></div>
+                <div class="share-link" id="shareLink"></div>
+                <p class="share-info" id="expiresAt"></p>
+                <p class="share-info">이 링크는 생성 후 1시간 동안만 유효합니다.</p>
+            </div>
+        </div>
+        
+        <div class="error" id="error"></div>
+    </div>
+
+    <script>
+        document.getElementById('tattooForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const formData = new FormData();
+            const imageFile = document.getElementById('image').files[0];
+            const gender = document.getElementById('gender').value;
+            const style = document.getElementById('style').value;
+            
+            formData.append('image', imageFile);
+            formData.append('gender', gender);
+            formData.append('style', style);
+            
+            // UI 초기화
+            document.getElementById('loading').style.display = 'block';
+            document.getElementById('result').style.display = 'none';
+            document.getElementById('error').textContent = '';
+            
+            try {
+                const response = await fetch('/api/generate-tattoo', {
+                    method: 'POST',
+                    body: formData
+                });
+                
+                const data = await response.json();
+                
+                if (data.success) {
+                    // 결과 표시
+                    document.getElementById('animalType').textContent = data.animal_type;
+                    document.getElementById('confidence').textContent = `${(data.confidence * 100).toFixed(2)}%`;
+                    
+                    // 타투 이미지 표시
+                    const tattooImagesDiv = document.getElementById('tattooImages');
+                    tattooImagesDiv.innerHTML = '';
+                    data.tattoo_images.forEach(image => {
+                        const img = document.createElement('img');
+                        img.src = `/api/images/${image}`;
+                        img.alt = `${data.animal_type} 타투 디자인`;
+                        tattooImagesDiv.appendChild(img);
+                    });
+                    
+                    // 레터링 타투 표시
+                    const letteringSection = document.getElementById('letteringSection');
+                    if (data.lettering_image) {
+                        letteringSection.style.display = 'block';
+                        
+                        // 라틴어 문구 표시
+                        if (data.latin_phrase) {
+                            document.getElementById('latinPhrase').textContent = data.latin_phrase;
+                        }
+                        
+                        // 레터링 이미지 표시
+                        const letteringImageDiv = document.getElementById('letteringImage');
+                        letteringImageDiv.innerHTML = '';
+                        const img = document.createElement('img');
+                        img.src = `/api/images/${data.lettering_image}`;
+                        img.alt = "라틴어 레터링 타투";
+                        letteringImageDiv.appendChild(img);
+                        
+                        // 라틴어 정보 표시
+                        if (data.latin_info) {
+                            document.getElementById('latinInfo').textContent = data.latin_info;
+                        }
+                    } else {
+                        letteringSection.style.display = 'none';
+                    }
+                    
+                    // 디스플레이 이미지 표시
+                    if (data.display_image) {
+                        const displayImageDiv = document.getElementById('displayImage');
+                        displayImageDiv.innerHTML = '';
+                        const img = document.createElement('img');
+                        img.src = `/api/images/${data.display_image}`;
+                        img.alt = "타투 결과 이미지";
+                        displayImageDiv.appendChild(img);
+                    }
+                    
+                    // 공유 정보 표시
+                    const shareSection = document.getElementById('shareSection');
+                    if (data.share_url) {
+                        shareSection.style.display = 'block';
+                        
+                        // QR 코드 표시
+                        const qrCodeDiv = document.getElementById('qrCode');
+                        qrCodeDiv.innerHTML = '';
+                        const qrImg = document.createElement('img');
+                        qrImg.src = `/api/images/${data.qr_code}`;
+                        qrImg.alt = "QR 코드";
+                        qrCodeDiv.appendChild(qrImg);
+                        
+                        // 공유 링크 표시
+                        document.getElementById('shareLink').textContent = data.share_url;
+                        
+                        // 만료 시간 표시
+                        if (data.expires_at) {
+                            document.getElementById('expiresAt').textContent = `만료 시간: ${data.expires_at}`;
+                        }
+                    } else {
+                        shareSection.style.display = 'none';
+                    }
+                    
+                    // 결과 섹션 표시
+                    document.getElementById('result').style.display = 'block';
+                } else {
+                    document.getElementById('error').textContent = data.error || '타투 생성에 실패했습니다.';
+                }
+            } catch (error) {
+                console.error('Error:', error);
+                document.getElementById('error').textContent = '서버 오류가 발생했습니다. 다시 시도해주세요.';
+            } finally {
+                document.getElementById('loading').style.display = 'none';
+            }
+        });
+        
+        // 스타일 설명 토글 기능
+        document.getElementById('style').addEventListener('change', function() {
+            // 모든 설명 숨기기
+            const allDescs = document.querySelectorAll('.style-desc');
+            allDescs.forEach(desc => {
+                desc.classList.remove('active');
+            });
+            
+            // 선택한 스타일 설명 표시
+            const selectedStyle = this.value;
+            document.getElementById(selectedStyle + 'Desc').classList.add('active');
+        });
+    </script>
+</body>
+</html> 

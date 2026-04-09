@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI 동물 타투</title>
+  <style>
+    body {
+      font-family: 'Arial', sans-serif;
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 20px;
+      background: linear-gradient(to bottom, #6a6bc9, #63c6f7);
+    }
+
+    .container {
+      position: relative; /* leaf를 절대 위치로 두기 위해 필요 */
+      max-width: 800px;
+      margin: 0 auto;
+      background-color: rgba(255, 255, 255, 0.4);
+      padding: 20px;
+      border-radius: 8px;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    }
+
+    .logo {
+      display: block;
+      margin: 20px auto 50px;
+      max-width: 250px;
+    }
+
+    .leaf {
+      position: absolute;
+      top: 20px; /* logo의 top margin과 동일하게 맞춤 */
+      right: 20px;
+      width: 50px;
+    }
+
+    .section-title {
+      margin-top: 20px;
+      border-bottom: 1px solid #ddd;
+      padding-bottom: 5px;
+      color: #333;
+    }
+
+    .countdown {
+      background-color: #f8f8f8;
+      padding: 10px;
+      border-radius: 4px;
+      margin: 20px 0;
+      text-align: center;
+      border-left: 3px solid #008cff;
+      filter: drop-shadow(4px 4px 5px rgba(0, 0, 0, 0.3));
+    }
+
+    .result img {
+      max-width: 100%;
+      margin: 10px 0;
+      border-radius: 4px;
+    }
+
+    .lettering-section {
+      margin-top: 20px;
+      padding: 15px;
+      background-color: #f9f9f9;
+      border-radius: 4px;
+      border-left: 3px solid #4CAF50;
+      filter: drop-shadow(4px 4px 5px rgba(0, 0, 0, 0.3));
+    }
+
+    .tattoo-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 15px;
+      margin-top: 15px;
+    }
+
+    .tattoo-item {
+      border: 1px solid #eee;
+      padding: 10px;
+      border-radius: 4px;
+      background-color: white;
+      filter: drop-shadow(4px 4px 5px rgba(0, 0, 0, 0.3));
+    }
+
+    .tattoo-item img {
+      width: 100%;
+      border-radius: 4px;
+    }
+
+    .notice {
+      margin-top: 20px;
+      padding: 10px;
+      background-color: #fff9c4;
+      border-radius: 4px;
+      font-size: 0.9em;
+      color: #5d4037;
+      filter: drop-shadow(4px 4px 5px rgba(0, 0, 0, 0.3));
+    }
+
+    .original-image-section {
+      margin-top: 20px;
+      padding: 15px;
+      background-color: #e3f2fd;
+      border-radius: 4px;
+      border-left: 3px solid #2196F3;
+    }
+
+    .custom-text {
+      font-weight: 700;
+      color: #8B8B8B;
+      white-space: pre-line;
+      margin: 0;
+      word-break: keep-all;
+      text-align: center;
+      line-height: 1.4;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- leaf를 오른쪽 위에 고정 -->
+    <img src="/leaf.png" alt="Leaf" class="leaf" />
+
+    <!-- 로고 -->
+    <img src="/logo.png" alt="AI 동물 타투 로고" class="logo" />
+
+    <div class="countdown">
+      <h3>이미지 접근 가능 시간</h3>
+      <p>이 링크는 <strong>{{ time_remaining }}</strong> 후에 만료됩니다.</p>
+      <p>만료 시간: {{ expires_at }}</p>
+    </div>
+
+    <div class="result">
+      <h3 class="section-title">타투 디자인</h3>
+      <div class="tattoo-grid">
+        {% for image in tattoo_images %}
+          <div class="tattoo-item">
+            <img src="/api/images/{{ image }}" alt="타투 디자인" />
+          </div>
+        {% endfor %}
+      </div>
+
+      {% if lettering_image %}
+        <div class="lettering-section">
+          <h3 class="section-title">라틴어 레터링 타투</h3>
+          <img src="/api/images/{{ lettering_image }}" alt="레터링 타투" />
+          <div style="margin: 15px 0; padding: 10px; background-color: #f5f5f5; border-radius: 4px;">
+            {% if latin_phrase %}
+              <p style="font-weight: bold; margin-bottom: 8px;">라틴어 문구: {{ latin_phrase }}</p>
+            {% endif %}
+            {% if latin_info %}
+              <div class="custom-text">{{ latin_info }}</div>
+            {% endif %}
+          </div>
+        </div>
+      {% endif %}
+    </div>
+
+    <div class="notice">
+      <p><strong>알림:</strong> 이 이미지들은 1시간 후에 자동으로 삭제됩니다. 저장하려면 지금 다운로드하세요.</p>
+      <p>이미지를 다운로드하려면 위 이미지를 길게 터치(모바일) 또는 우클릭(PC)하여 '이미지 저장'을 선택하세요.</p>
+    </div>
+  </div>
+</body>
+</html>

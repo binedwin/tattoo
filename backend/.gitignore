@@ -1,0 +1,12 @@
+# Environment variables
+.env
+
+# Runtime artifacts
+output/
+uploads/
+shares/
+cache/
+logs/
+__pycache__
+
+tattoo_shares.db

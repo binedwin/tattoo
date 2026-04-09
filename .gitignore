@@ -1,0 +1,20 @@
+# Node
+frontend/node_modules/
+frontend/dist/
+frontend/.vite/
+
+# Python
+backend/.env
+backend/__pycache__/
+backend/output/
+backend/uploads/
+backend/shares/
+backend/cache/
+backend/logs/
+backend/.pytest_cache/
+backend/model/best_man2.pth
+backend/model/best_woman_2.pth
+# OS
+.DS_Store
+Thumbs.db
+*.pth

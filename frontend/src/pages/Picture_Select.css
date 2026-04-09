@@ -1,0 +1,172 @@
+.app3-background {
+    width: 100%;
+    height: 100vh;
+    background: linear-gradient(to bottom, #8d8ffd, #ed8e66); /* 배경색 위에서 아래로 그라데이션 */
+    position: relative;
+    overflow: hidden;
+    z-index: 0;
+}
+.picture-row {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 2vw;
+    padding: 0 5vw;
+}
+
+  /* 기본: 가로 비율 또는 넓은 화면일 경우 */
+.picture-img {
+    width: 18vw;
+    height: 18vw;
+    max-width: 320px;
+    max-height: 220px;
+    object-fit: cover;
+    border-radius: 7px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    filter: drop-shadow(4px 4px 5px rgba(0, 0, 0, 0.3));
+}
+
+.picture-img:hover {
+    transform: scale(1.05);
+}
+
+.selected-picture {
+    transform: scale(1.1);
+    box-shadow: 0 0 17px 6px rgb(252, 218, 43);
+}
+
+/* 화면이 세로로 더 길 경우: 2행 2열 정렬 */
+@media screen and (max-aspect-ratio: 3/4) {
+.picture-row {
+    flex-direction: row;
+    justify-content: center;
+    gap: 3vw;
+}
+
+.picture-img {
+    width: 38vw;
+    height: 38vw;
+    max-width: 170px;
+    max-height: 170px;
+}
+}
+/* .grass-bottom3{
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100vw;
+    height: 30vh;
+    background: linear-gradient(to bottom, #95bb53, #a3a54b);
+    z-index: 2;
+} */
+.button-row {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 1vw;
+    margin: 3vh 0;
+    flex-wrap: wrap;
+}
+
+.option-button {
+    width: 18vw;
+    max-width: 120px;
+    height: auto;
+    cursor: pointer;
+    transition: transform 0.2s ease;
+}
+
+.option-button:hover {
+    transform: scale(1.05);
+}
+
+@media screen and (max-width: 768px) {
+    .option-button {
+    width: 24vw;
+    max-width: 100px;
+    }
+}
+
+/* 선택된 스타일에 대한 효과만 유지 */
+.selected-style {
+  transform: scale(1.1);
+  filter: drop-shadow(0 0 10px rgb(94, 179, 51));
+}
+
+/* 스타일 버튼 텍스트 관련 스타일 */
+.style-button-wrapper {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: 0 10px;
+}
+.example-image-wrapper {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.example-img {
+  width: 60%;
+  max-width: 150px;
+  border-radius: 12px;
+  object-fit: cover;
+  box-shadow: 4px 4px 10px rgba(0, 0, 0, 0.2);
+}
+
+
+.character-row {
+  padding-bottom: 2vh; /* 필요 시 조절 */
+}
+
+
+.bubble-container3 {
+  position: relative;
+  width: 100%;
+  max-width: 700px;
+  margin: 0 auto;
+  z-index: 3;
+  transform: translateY(0); 
+  margin-bottom: 0; /* 하단 공간 제거 */
+}
+.char-img3{
+    position: relative;
+  width: 150%;
+  z-index: 3;
+  filter: drop-shadow(4px 4px 5px rgba(0, 0, 0, 0.3));
+  cursor: default;
+  transform: translateY(-5%);
+}
+
+/* .style-text {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  color: #8B8B8B;
+  font-weight: 700;
+  font-size: 14px;
+  text-align: center;
+  margin: 0;
+  z-index: 2;
+  pointer-events: none; 
+} */
+@media (max-width: 768px) {
+  .example-img {
+    width: 80%;
+    max-width: 200px;
+  }
+}
+
+@media screen and (max-width: 768px) {
+  .style-text {
+    font-size: 12px;
+  }
+}
+
+@media screen and (max-width: 480px) {
+  .style-text {
+    font-size: 10px;
+  }
+}
